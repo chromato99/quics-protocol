@@ -22,13 +22,13 @@ import (
 // You can send and receive messages and files multiple times within a single transaction.
 type Stream struct {
 	logLevel int
-	Stream   quic.Stream
+	Stream   *quic.Stream
 }
 
 // New creates a new stream instance.
 // This method is used internally by quics-protocol.
 // So, you may don't need to use it directly.
-func New(logLevel int, stream quic.Stream) (*Stream, error) {
+func New(logLevel int, stream *quic.Stream) (*Stream, error) {
 	if stream == nil {
 		return nil, errors.New("stream is nil")
 	}

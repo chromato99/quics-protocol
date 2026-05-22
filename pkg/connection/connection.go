@@ -13,13 +13,13 @@ import (
 // Connection is a connection instance that is created when a client connects to a server.
 type Connection struct {
 	logLevel int
-	Conn     quic.Connection
+	Conn     *quic.Conn
 }
 
 // New creates a new connection instance.
 // This method is used internally by quics-protocol.
 // So, you may don't need to use it directly.
-func New(logLevel int, conn quic.Connection) (*Connection, error) {
+func New(logLevel int, conn *quic.Conn) (*Connection, error) {
 	if conn == nil {
 		return nil, errors.New("conn is nil")
 	}

@@ -338,7 +338,7 @@ This is optional. If you do not need to receive errors, you do not need to use t
 ```go
 type Connection struct {
 	logLevel int
-	Conn     quic.Connection
+	Conn     *quic.Conn
 }
 ```
 
@@ -349,7 +349,7 @@ Connection is a connection instance that is created when a client connects to a 
 #### New
 
 ```go
-func New(logLevel int, conn quic.Connection, stream quic.Stream) (*Connection, error)
+func New(logLevel int, conn *quic.Conn) (*Connection, error)
 ```
 
 New creates a new connection instance. This method is used internally by quics-protocol. So, you may don't need to use it directly.
@@ -385,7 +385,7 @@ CloseWithError closes the connection with an error message.
 ```go
 type Stream struct {
 	logLevel int
-	Stream   quic.Stream
+	Stream   *quic.Stream
 }
 ```
 
@@ -401,7 +401,7 @@ This is because the receiving side is waiting for a request from the sending sid
 #### New
 
 ```go
-func New(logLevel int, stream quic.Stream) (*Stream, error)
+func New(logLevel int, stream *quic.Stream) (*Stream, error)
 ```
 
 New creates a new stream instance. This method is used internally by quics-protocol. So, you may don't need to use it directly.
